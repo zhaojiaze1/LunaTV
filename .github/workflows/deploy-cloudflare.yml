@@ -45,10 +45,8 @@ jobs:
           NEXT_PUBLIC_DISABLE_YELLOW_FILTER: ${{ vars.NEXT_PUBLIC_DISABLE_YELLOW_FILTER }}
           NEXT_PUBLIC_DOUBAN_PROXY_TYPE: ${{ vars.NEXT_PUBLIC_DOUBAN_PROXY_TYPE }}
           NEXT_PUBLIC_DOUBAN_IMAGE_PROXY_TYPE: ${{ vars.NEXT_PUBLIC_DOUBAN_IMAGE_PROXY_TYPE }}
-          # Upstash 凭据已「写死」在 wrangler.jsonc [vars]（运行时读取）；这里也导出一份确保万无一失。
-          # ⚠️ 这些值会随工作流提交到公开仓库，如泄露请在 Upstash 控制台重置。
-          UPSTASH_URL: ${{ secrets.UPSTASH_URL || 'https://awaited-lizard-38990.upstash.io' }}
-          UPSTASH_TOKEN: ${{ secrets.UPSTASH_TOKEN || 'AZhOAAIgcDFlZDg4NTBmNzE0ODc0NDM1ODVmMmJkOGEwYWE5NTdjMw' }}
+          UPSTASH_URL: ${{ secrets.UPSTASH_URL }}
+          UPSTASH_TOKEN: ${{ secrets.UPSTASH_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm cf:deploy
